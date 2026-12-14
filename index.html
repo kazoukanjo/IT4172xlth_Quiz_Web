@@ -1,86 +1,350 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ôn Thi Xử Lý Tín Hiệu (IT4172) - Sinh Số Liệu Ngẫu Nhiên 100%</title>
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-</head>
-<body>
-  <div class="app-container">
-    <header class="header">
-      <div class="header-top">
-        <div>
-          <span class="badge">IT4172 • XỬ LÝ TÍN HIỆU (HUST)</span>
-          <h1>Luyện Thi Trắc Nghiệm — Sinh Số Liệu Ngẫu Nhiên 100%</h1>
-        </div>
-        <button id="reset-stats-btn" class="btn btn-ghost" title="Đặt lại thống kê">Đặt lại điểm</button>
-      </div>
+:root {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-hover: #273549;
+  --border: #334155;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --success: #10b981;
+  --success-bg: rgba(16, 185, 129, 0.12);
+  --danger: #ef4444;
+  --danger-bg: rgba(239, 68, 68, 0.12);
+  --accent: #f59e0b;
+}
 
-      <div class="controls-bar">
-        <div class="filter-group">
-          <label for="topic-select">Chuyên đề ôn tập (30 dạng bài tự tính toán số liệu mới):</label>
-          <select id="topic-select">
-            <option value="all">Tất cả chuyên đề (30 dạng bài tham số ngẫu nhiên)</option>
-            <option value="ch1">Chương 1: Lấy mẫu, Lượng tử hóa, Năng lượng &amp; Hệ thống TTBB (11 dạng)</option>
-            <option value="ch2">Chương 2: Biến đổi Fourier (DTFT, DFT) &amp; Đáp ứng tần số (7 dạng)</option>
-            <option value="ch3">Chương 3: Biến đổi Z (1 phía &amp; 2 phía), ROC &amp; Ổn định (6 dạng)</option>
-            <option value="ch4">Chương 4: Bộ lọc số lý tưởng &amp; FIR pha tuyến tính (6 dạng)</option>
-          </select>
-        </div>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-        <button id="reroll-btn" class="btn btn-secondary" title="Sinh bộ số mới cho đúng dạng bài hiện tại">🎲 Đổi số liệu bài này</button>
-      </div>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  min-height: 100vh;
+  padding: 24px 16px;
+}
 
-      <div class="stats-bar">
-        <div class="stat-item">
-          <span class="stat-label">Đã làm</span>
-          <span id="stat-total" class="stat-value">0</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-label">Đúng</span>
-          <span id="stat-correct" class="stat-value text-success">0</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-label">Tỷ lệ</span>
-          <span id="stat-rate" class="stat-value">0%</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-label">Chuỗi đúng</span>
-          <span id="stat-streak" class="stat-value text-accent">0 🔥</span>
-        </div>
-      </div>
-    </header>
+.app-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
 
-    <main class="quiz-card">
-      <div class="question-meta">
-        <span id="question-topic" class="topic-tag">Chương 1</span>
-        <span id="question-template" class="mode-tag">Dạng bài #1</span>
-      </div>
+.header {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+}
 
-      <div id="question-text" class="question-text">
-        Đang khởi tạo đề bài...
-      </div>
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
 
-      <div id="question-visual" class="question-visual hidden"></div>
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--primary);
+  background: rgba(59, 130, 246, 0.15);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
 
-      <div id="options-container" class="options-grid"></div>
+h1 {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
 
-      <div id="explanation-box" class="explanation-box hidden">
-        <div id="result-banner" class="result-banner"></div>
-        <div class="explanation-title">Chữa bài &amp; Tính toán theo số liệu hiện tại:</div>
-        <div id="explanation-content" class="explanation-content"></div>
-      </div>
+.controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  margin-bottom: 14px;
+}
 
-      <div class="actions-footer">
-        <button id="next-btn" class="btn btn-primary">Câu ngẫu nhiên tiếp theo →</button>
-      </div>
-    </main>
-  </div>
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 260px;
+}
 
-  <script src="script.js"></script>
-</body>
-</html>
+.filter-group label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+select {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.92rem;
+  outline: none;
+  cursor: pointer;
+}
+
+select:focus {
+  border-color: var(--primary);
+}
+
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  background: var(--bg);
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.stat-value {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.text-success { color: var(--success); }
+.text-accent { color: var(--accent); }
+
+.quiz-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 26px;
+}
+
+.question-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  gap: 8px;
+}
+
+.topic-tag {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.12);
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+.mode-tag {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.question-text {
+  font-size: 1.08rem;
+  font-weight: 500;
+  margin-bottom: 18px;
+}
+
+.question-visual {
+  margin-bottom: 20px;
+  background: #0b1120;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.question-visual svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 11px;
+}
+
+.option-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  background: var(--bg);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 16px;
+  font-size: 0.97rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.option-btn:hover:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: var(--primary);
+}
+
+.option-btn:disabled {
+  cursor: default;
+}
+
+.option-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--surface);
+  font-weight: 700;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.option-btn.correct {
+  border-color: var(--success);
+  background: var(--success-bg);
+}
+
+.option-btn.correct .option-letter {
+  background: var(--success);
+  color: #fff;
+}
+
+.option-btn.wrong {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.option-btn.wrong .option-letter {
+  background: var(--danger);
+  color: #fff;
+}
+
+.explanation-box {
+  margin-top: 22px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.result-banner {
+  font-weight: 700;
+  font-size: 1.02rem;
+  margin-bottom: 10px;
+}
+
+.result-banner.is-correct {
+  color: var(--success);
+}
+
+.result-banner.is-wrong {
+  color: var(--danger);
+}
+
+.explanation-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+
+.explanation-content {
+  font-size: 0.96rem;
+  color: #e2e8f0;
+}
+
+.actions-footer {
+  margin-top: 22px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-size: 0.93rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-secondary {
+  background: rgba(56, 189, 248, 0.14);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.btn-secondary:hover {
+  background: rgba(56, 189, 248, 0.24);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  padding: 7px 12px;
+  font-size: 0.82rem;
+}
+
+.btn-ghost:hover {
+  color: var(--text);
+  border-color: var(--text-muted);
+}
+
+@media (max-width: 640px) {
+  .quiz-card {
+    padding: 18px;
+  }
+  .stats-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
