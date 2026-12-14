@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi Xử Lý Tín Hiệu (IT4172) - Ngân Hàng 100+ Câu & Luyện Vô Hạn</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <div class="header-top">
+        <div>
+          <span class="badge">IT4172 • XỬ LÝ TÍN HIỆU (HUST)</span>
+          <h1>Hệ Thống Luyện Thi Trắc Nghiệm Vô Hạn</h1>
+        </div>
+        <button id="reset-stats-btn" class="btn btn-ghost" title="Đặt lại thống kê">Đặt lại điểm</button>
+      </div>
+
+      <div class="controls-bar">
+        <div class="filter-group">
+          <label for="topic-select">Chuyên đề ôn tập:</label>
+          <select id="topic-select">
+            <option value="all">Tất cả chuyên đề (100 câu ngân hàng + Sinh đề vô hạn)</option>
+            <option value="ch1">Chương 1: Tín hiệu, Lấy mẫu, Lượng tử &amp; Hệ thống TTBB (35 câu + Động)</option>
+            <option value="ch2">Chương 2: Biến đổi Fourier (FT, DTFT, DFT) &amp; Đáp ứng tần số (25 câu + Động)</option>
+            <option value="ch3">Chương 3: Biến đổi Z (1 phía &amp; 2 phía), ROC &amp; Ổn định (20 câu + Động)</option>
+            <option value="ch4">Chương 4: Bộ lọc số lý tưởng &amp; FIR pha tuyến tính (20 câu + Động)</option>
+          </select>
+        </div>
+
+        <div class="filter-group mode-group">
+          <label for="mode-select">Nguồn câu hỏi:</label>
+          <select id="mode-select">
+            <option value="mixed">Kết hợp (Ngân hàng 100 câu + Sinh số ngẫu nhiên)</option>
+            <option value="bank">Chỉ 100 câu hỏi chuẩn trong ngân hàng đề</option>
+            <option value="dynamic">Chỉ câu hỏi sinh tham số mới vô hạn</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-item">
+          <span class="stat-label">Đã làm</span>
+          <span id="stat-total" class="stat-value">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Đúng</span>
+          <span id="stat-correct" class="stat-value text-success">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Tỷ lệ</span>
+          <span id="stat-rate" class="stat-value">0%</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Chuỗi đúng</span>
+          <span id="stat-streak" class="stat-value text-accent">0 🔥</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Tiến độ kho đề</span>
+          <span id="stat-bank" class="stat-value">0 / 100</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="quiz-card">
+      <div class="question-meta">
+        <span id="question-topic" class="topic-tag">Chương 1</span>
+        <span id="question-mode" class="mode-tag">Câu #1</span>
+      </div>
+
+      <div id="question-text" class="question-text">
+        Đang tải câu hỏi...
+      </div>
+
+      <div id="question-visual" class="question-visual hidden"></div>
+
+      <div id="options-container" class="options-grid"></div>
+
+      <div id="explanation-box" class="explanation-box hidden">
+        <div id="result-banner" class="result-banner"></div>
+        <div class="explanation-title">Chữa bài &amp; Giải thích chi tiết:</div>
+        <div id="explanation-content" class="explanation-content"></div>
+      </div>
+
+      <div class="actions-footer">
+        <button id="next-btn" class="btn btn-primary">Câu tiếp theo →</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
