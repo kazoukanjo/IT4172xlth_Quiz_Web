@@ -1375,7 +1375,7 @@ function formatFrac(num, den) {
   den /= g;
   if (den < 0) { num = -num; den = -den; }
   if (den === 1) return `${num}`;
-  return `\dfrac{${num}}{${den}}`;
+  return `\\dfrac{${num}}{${den}}`;
 }
 
 const DYNAMIC_GENERATORS = [
@@ -1388,10 +1388,10 @@ const DYNAMIC_GENERATORS = [
     return {
       topic: "ch1",
       isDynamic: true,
-      q: `Cho tín hiệu tương tự $x_a(t) = ${A}\sin(${2 * Fa}\pi t)$. Lấy mẫu ở tần số $F_s = ${Fs}\text{ Hz}$ cho ra $x(n)$. Chu kỳ của $x(n)$ là bao nhiêu mẫu?`,
+      q: `Cho tín hiệu tương tự $x_a(t) = ${A}\\sin(${2 * Fa}\\pi t)$. Lấy mẫu ở tần số $F_s = ${Fs}\\text{ Hz}$ cho ra $x(n)$. Chu kỳ của $x(n)$ là bao nhiêu mẫu?`,
       options: [`${Td} mẫu`, `${Td + 2} mẫu`, `${Td - 1} mẫu`, `${Td * 2} mẫu`],
       answer: 0,
-      explain: `Ta có $F_a = ${Fa}\text{ Hz}$, tần số chuẩn hóa $F_d = \frac{F_a}{F_s} = \frac{${Fa}}{${Fs}} = \frac{1}{${Td}}$, suy ra chu kỳ $T_d = ${Td}$ mẫu.`
+      explain: `Ta có $F_a = ${Fa}\\text{ Hz}$, tần số chuẩn hóa $F_d = \\frac{F_a}{F_s} = \\frac{${Fa}}{${Fs}} = \\frac{1}{${Td}}$, suy ra chu kỳ $T_d = ${Td}$ mẫu.`
     };
   },
   // Ch1: Trùm phổ (Aliasing)
@@ -1402,10 +1402,10 @@ const DYNAMIC_GENERATORS = [
     return {
       topic: "ch1",
       isDynamic: true,
-      q: `Một tín hiệu tương tự được lấy mẫu với tần số $F_s = ${Fs}\text{ Hz}$. Tần số tương tự $F_1 = ${F1}\text{ Hz}$ sẽ bị trùm phổ với tần số nào sau đây?`,
-      options: [`$${alias}\text{ Hz}$`, `$${Fs}\text{ Hz}$`, `$${Fs - Math.floor(F1 / 2)}\text{ Hz}$`, `$${Math.floor(Fs / 2) + F1}\text{ Hz}$`],
+      q: `Một tín hiệu tương tự được lấy mẫu với tần số $F_s = ${Fs}\\text{ Hz}$. Tần số tương tự $F_1 = ${F1}\\text{ Hz}$ sẽ bị trùm phổ với tần số nào sau đây?`,
+      options: [`$${alias}\\text{ Hz}$`, `$${Fs}\\text{ Hz}$`, `$${Fs - Math.floor(F1 / 2)}\\text{ Hz}$`, `$${Math.floor(Fs / 2) + F1}\\text{ Hz}$`],
       answer: 0,
-      explain: `Tần số trùm phổ có dạng $|k F_s \pm F_1|$. Với $k=1$: $F' = ${Fs} + ${F1} = ${alias}\text{ Hz}$.`
+      explain: `Tần số trùm phổ có dạng $|k F_s \\pm F_1|$. Với $k=1$: $F' = ${Fs} + ${F1} = ${alias}\\text{ Hz}$.`
     };
   },
   // Ch1: Tính SQNR
@@ -1415,10 +1415,10 @@ const DYNAMIC_GENERATORS = [
     return {
       topic: "ch1",
       isDynamic: true,
-      q: `Bộ ADC lượng tử hóa đều tín hiệu sin toàn thang đo với $N = ${N}\text{ bit}$. Tỷ số $\text{SQNR}$ (dB) xấp xỉ bằng:`,
-      options: [`$${sqnr}\text{ dB}$`, `$${(6.02 * N).toFixed(2)}\text{ dB}$`, `$${(1.76 + 3.01 * N).toFixed(2)}\text{ dB}$`, `$${(1.76 + 6.02 * (N + 1)).toFixed(2)}\text{ dB}$`],
+      q: `Bộ ADC lượng tử hóa đều tín hiệu sin toàn thang đo với $N = ${N}\\text{ bit}$. Tỷ số $\\text{SQNR}$ (dB) xấp xỉ bằng:`,
+      options: [`$${sqnr}\\text{ dB}$`, `$${(6.02 * N).toFixed(2)}\\text{ dB}$`, `$${(1.76 + 3.01 * N).toFixed(2)}\\text{ dB}$`, `$${(1.76 + 6.02 * (N + 1)).toFixed(2)}\\text{ dB}$`],
       answer: 0,
-      explain: `Áp dụng công thức $\text{SQNR}_{\text{dB}} = 1.76 + 6.02N = 1.76 + 6.02 \times ${N} = ${sqnr}\text{ dB}$.`
+      explain: `Áp dụng công thức $\\text{SQNR}_{\\text{dB}} = 1.76 + 6.02N = 1.76 + 6.02 \\times ${N} = ${sqnr}\\text{ dB}$.`
     };
   },
   // Ch1: Chập nối tiếp / song song
@@ -1428,15 +1428,15 @@ const DYNAMIC_GENERATORS = [
     return {
       topic: "ch1",
       isDynamic: true,
-      q: `Cho hai hệ thống TTBB $h_1(n) = ${a}\delta(n) + ${b}\delta(n-1)$ và $h_2(n) = ${c}\delta(n) + ${d}\delta(n-1)$ mắc nối tiếp. Đáp ứng xung tương đương $h(n)$ là:`,
+      q: `Cho hai hệ thống TTBB $h_1(n) = ${a}\\delta(n) + ${b}\\delta(n-1)$ và $h_2(n) = ${c}\\delta(n) + ${d}\\delta(n-1)$ mắc nối tiếp. Đáp ứng xung tương đương $h(n)$ là:`,
       options: [
-        `$h(n) = ${c0}\delta(n) + ${c1}\delta(n-1) + ${c2}\delta(n-2)$`,
-        `$h(n) = ${a + c}\delta(n) + ${b + d}\delta(n-1)$`,
-        `$h(n) = ${c0}\delta(n-1) + ${c1}\delta(n-2) + ${c2}\delta(n-3)$`,
-        `$h(n) = ${c0}\delta(n) + ${c2}\delta(n-1) + ${c1}\delta(n-2)$`
+        `$h(n) = ${c0}\\delta(n) + ${c1}\\delta(n-1) + ${c2}\\delta(n-2)$`,
+        `$h(n) = ${a + c}\\delta(n) + ${b + d}\\delta(n-1)$`,
+        `$h(n) = ${c0}\\delta(n-1) + ${c1}\\delta(n-2) + ${c2}\\delta(n-3)$`,
+        `$h(n) = ${c0}\\delta(n) + ${c2}\\delta(n-1) + ${c1}\\delta(n-2)$`
       ],
       answer: 0,
-      explain: `Phép chập $h(n) = h_1(n) * h_2(n) = (${a}\cdot${c})\delta(n) + (${a}\cdot${d} + ${b}\cdot${c})\delta(n-1) + (${b}\cdot${d})\delta(n-2) = ${c0}\delta(n) + ${c1}\delta(n-1) + ${c2}\delta(n-2)$.`
+      explain: `Phép chập $h(n) = h_1(n) * h_2(n) = (${a}\\cdot${c})\\delta(n) + (${a}\\cdot${d} + ${b}\\cdot${c})\\delta(n-1) + (${b}\\cdot${d})\\delta(n-2) = ${c0}\\delta(n) + ${c1}\\delta(n-1) + ${c2}\\delta(n-2)$.`
     };
   },
   // Ch2: Phổ DTFT tín hiệu mũ nhân quả
@@ -1447,26 +1447,26 @@ const DYNAMIC_GENERATORS = [
     return {
       topic: "ch2",
       isDynamic: true,
-      q: `Cho tín hiệu rời rạc $x(n) = \left(${frac}\right)^n u(n)$. Phổ DTFT của tín hiệu là:`,
+      q: `Cho tín hiệu rời rạc $x(n) = \\left(${frac}\\right)^n u(n)$. Phổ DTFT của tín hiệu là:`,
       options: [
-        `$X(e^{j\omega}) = \dfrac{1}{1 - ${frac}e^{-j\omega}}$`,
-        `$X(e^{j\omega}) = \dfrac{1}{1 + ${frac}e^{-j\omega}}$`,
-        `$X(e^{j\omega}) = \dfrac{1}{1 - ${frac}e^{j\omega}}$`,
+        `$X(e^{j\\omega}) = \\dfrac{1}{1 - ${frac}e^{-j\\omega}}$`,
+        `$X(e^{j\\omega}) = \\dfrac{1}{1 + ${frac}e^{-j\\omega}}$`,
+        `$X(e^{j\\omega}) = \\dfrac{1}{1 - ${frac}e^{j\\omega}}$`,
         `Không tồn tại`
       ],
       answer: 0,
-      explain: `Vì $|a| = ${frac} < 1$, áp dụng $a^n u(n) \leftrightarrow \frac{1}{1 - ae^{-j\omega}}$ ta được $X(e^{j\omega}) = \frac{1}{1 - ${frac}e^{-j\omega}}$.`
+      explain: `Vì $|a| = ${frac} < 1$, áp dụng $a^n u(n) \\leftrightarrow \\frac{1}{1 - ae^{-j\\omega}}$ ta được $X(e^{j\\omega}) = \\frac{1}{1 - ${frac}e^{-j\\omega}}$.`
     };
   },
   // Ch3: Khảo sát ổn định PTSP bậc 2
   () => {
     const pool = [
-      { a1: "5/6", a2: "-1/6", stable: true, poles: "z_1 = 1/2, \; z_2 = 1/3" },
-      { a1: "3/4", a2: "-1/8", stable: true, poles: "z_1 = 1/2, \; z_2 = 1/4" },
-      { a1: "1/6", a2: "1/6", stable: true, poles: "z_1 = 1/2, \; z_2 = -1/3" },
-      { a1: "3", a2: "-2", stable: false, poles: "z_1 = 1, \; z_2 = 2" },
-      { a1: "5/4", a2: "-1/4", stable: false, poles: "z_1 = 1, \; z_2 = 1/4" },
-      { a1: "5/2", a2: "-1", stable: false, poles: "z_1 = 2, \; z_2 = 1/2" }
+      { a1: "5/6", a2: "-1/6", stable: true, poles: "z_1 = 1/2, \\; z_2 = 1/3" },
+      { a1: "3/4", a2: "-1/8", stable: true, poles: "z_1 = 1/2, \\; z_2 = 1/4" },
+      { a1: "1/6", a2: "1/6", stable: true, poles: "z_1 = 1/2, \\; z_2 = -1/3" },
+      { a1: "3", a2: "-2", stable: false, poles: "z_1 = 1, \\; z_2 = 2" },
+      { a1: "5/4", a2: "-1/4", stable: false, poles: "z_1 = 1, \\; z_2 = 1/4" },
+      { a1: "5/2", a2: "-1", stable: false, poles: "z_1 = 2, \\; z_2 = 1/2" }
     ];
     const item = pool[randInt(0, pool.length - 1)];
     const s1 = item.a1.startsWith("-") ? `+ ${item.a1.slice(1)}` : `- ${item.a1}`;
@@ -1481,7 +1481,7 @@ const DYNAMIC_GENERATORS = [
       ],
       answer: 0,
       explain: `Phương trình đặc trưng $z^2 ${s1}z ${s2} = 0$ có nghiệm $${item.poles}$. ` +
-        (item.stable ? `Mọi điểm cực đều nằm trong vòng tròn đơn vị ($|z_p| < 1$) $\Rightarrow$ <b>Ổn định</b>.` : `Có điểm cực có $|z_p| \ge 1$ $\Rightarrow$ <b>Không ổn định</b>.`)
+        (item.stable ? `Mọi điểm cực đều nằm trong vòng tròn đơn vị ($|z_p| < 1$) $\\Rightarrow$ <b>Ổn định</b>.` : `Có điểm cực có $|z_p| \\ge 1$ $\\Rightarrow$ <b>Không ổn định</b>.`)
     };
   },
   // Ch4: h(0) của bộ lọc lý tưởng
@@ -1489,18 +1489,18 @@ const DYNAMIC_GENERATORS = [
     const den = [3, 4, 5, 6, 8][randInt(0, 4)];
     const num = randInt(1, den - 1);
     const isLPF = Math.random() > 0.5;
-    const wc = formatFrac(num, den) + "\pi";
+    const wc = formatFrac(num, den) + "\\pi";
     const ans = isLPF ? formatFrac(num, den) : formatFrac(den - num, den);
     const wrong = isLPF ? formatFrac(den - num, den) : formatFrac(num, den);
     return {
       topic: "ch4",
       isDynamic: true,
-      q: `Bộ lọc ${isLPF ? "thông thấp" : "thông cao"} lý tưởng pha không với tần số cắt $\omega_c = ${wc}$ có đáp ứng xung $h(n)$. Giá trị $h(0)$ bằng:`,
+      q: `Bộ lọc ${isLPF ? "thông thấp" : "thông cao"} lý tưởng pha không với tần số cắt $\\omega_c = ${wc}$ có đáp ứng xung $h(n)$. Giá trị $h(0)$ bằng:`,
       options: [`$${ans}$`, `$${wrong}$`, `$${formatFrac(num, den * 2)}$`, `$1$`],
       answer: 0,
       explain: isLPF
-        ? `$h_{lp}(0) = \frac{\omega_c}{\pi} = ${ans}$.`
-        : `$h_{hp}(0) = 1 - \frac{\omega_c}{\pi} = 1 - ${formatFrac(num, den)} = ${ans}$.`
+        ? `$h_{lp}(0) = \\frac{\\omega_c}{\\pi} = ${ans}$.`
+        : `$h_{hp}(0) = 1 - \\frac{\\omega_c}{\\pi} = 1 - ${formatFrac(num, den)} = ${ans}$.`
     };
   },
   // Ch4: |H(0)| và |H(pi)| của FIR loại I
@@ -1512,12 +1512,12 @@ const DYNAMIC_GENERATORS = [
     return {
       topic: "ch4",
       isDynamic: true,
-      q: `Cho bộ lọc FIR loại I có đáp ứng xung $h(n) = ${h0}\delta(n) + ${h1}\delta(n-1) + ${h2}\delta(n-2) + ${h1}\delta(n-3) + ${h0}\delta(n-4)$. Tính $|H(\omega)|$ tại $\omega = ${atZero ? "0" : "\pi"}$?`,
+      q: `Cho bộ lọc FIR loại I có đáp ứng xung $h(n) = ${h0}\\delta(n) + ${h1}\\delta(n-1) + ${h2}\\delta(n-2) + ${h1}\\delta(n-3) + ${h0}\\delta(n-4)$. Tính $|H(\\omega)|$ tại $\\omega = ${atZero ? "0" : "\\pi"}$?`,
       options: [`$${val}$`, `$${alt === val ? val + 2 : alt}$`, `$${h0 + h1 + h2}$`, `$${val + 4}$`],
       answer: 0,
       explain: atZero
         ? `$|H(0)| = |${h0} + ${h1} + ${h2} + ${h1} + ${h0}| = ${val}$.`
-        : `$|H(\pi)| = |${h0} - ${h1} + ${h2} - ${h1} + ${h0}| = ${val}$.`
+        : `$|H(\\pi)| = |${h0} - ${h1} + ${h2} - ${h1} + ${h0}| = ${val}$.`
     };
   }
 ];
