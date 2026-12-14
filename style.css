@@ -63,14 +63,15 @@ body {
 }
 
 h1 {
-  font-size: 1.45rem;
+  font-size: 1.4rem;
   font-weight: 700;
 }
 
 .controls-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  align-items: flex-end;
+  gap: 12px;
   padding-top: 14px;
   border-top: 1px solid var(--border);
   margin-bottom: 14px;
@@ -80,13 +81,8 @@ h1 {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  flex: 2;
-  min-width: 240px;
-}
-
-.mode-group {
   flex: 1;
-  min-width: 220px;
+  min-width: 260px;
 }
 
 .filter-group label {
@@ -100,8 +96,8 @@ select {
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 9px 12px;
-  font-size: 0.9rem;
+  padding: 10px 12px;
+  font-size: 0.92rem;
   outline: none;
   cursor: pointer;
 }
@@ -112,7 +108,7 @@ select:focus {
 
 .stats-bar {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 10px;
   background: var(--bg);
   padding: 10px 14px;
@@ -127,12 +123,12 @@ select:focus {
 }
 
 .stat-label {
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
 }
 
 .stat-value {
-  font-size: 1.02rem;
+  font-size: 1.05rem;
   font-weight: 700;
 }
 
@@ -305,11 +301,11 @@ select:focus {
 .btn {
   border: none;
   border-radius: 10px;
-  padding: 11px 22px;
-  font-size: 0.95rem;
+  padding: 10px 18px;
+  font-size: 0.93rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.15s ease;
+  transition: all 0.15s ease;
 }
 
 .btn-primary {
@@ -319,6 +315,16 @@ select:focus {
 
 .btn-primary:hover {
   background: var(--primary-hover);
+}
+
+.btn-secondary {
+  background: rgba(56, 189, 248, 0.14);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.btn-secondary:hover {
+  background: rgba(56, 189, 248, 0.24);
 }
 
 .btn-ghost {
@@ -339,6 +345,6 @@ select:focus {
     padding: 18px;
   }
   .stats-bar {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 }
