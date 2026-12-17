@@ -131,7 +131,104 @@ function renderDynamicStemSVG(xMap, yMap) {
 }
 
 // =========================================================================
-// 2. 30 DẠNG BÀI TẬP THAM SỐ HÓA (TỰ SINH SỐ & TÍNH TOÁN LẠI 100%)
+
+// Vẽ sơ đồ khối hỗn hợp 3 hệ thống: h1 nối tiếp (h2 // h3)
+function renderCascadeParallelSVG() {
+  return `
+    <svg width="420" height="145" viewBox="0 0 420 145">
+      <text x="10" y="70" fill="#e2e8f0" font-size="12">x(n)</text>
+      <line x1="38" y1="66" x2="65" y2="66" stroke="#94a3b8" stroke-width="1.8"/>
+      <rect x="65" y="48" width="64" height="36" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+      <text x="80" y="70" fill="#38bdf8" font-size="12" font-weight="bold">h₁(n)</text>
+      <line x1="129" y1="66" x2="165" y2="66" stroke="#94a3b8" stroke-width="1.8"/>
+      <line x1="165" y1="30" x2="165" y2="105" stroke="#94a3b8" stroke-width="1.8"/>
+      <line x1="165" y1="30" x2="195" y2="30" stroke="#94a3b8" stroke-width="1.8"/>
+      <line x1="165" y1="105" x2="195" y2="105" stroke="#94a3b8" stroke-width="1.8"/>
+      <rect x="195" y="12" width="64" height="36" rx="6" fill="#1e293b" stroke="#10b981" stroke-width="1.8"/>
+      <text x="210" y="34" fill="#10b981" font-size="12" font-weight="bold">h₂(n)</text>
+      <rect x="195" y="87" width="64" height="36" rx="6" fill="#1e293b" stroke="#10b981" stroke-width="1.8"/>
+      <text x="210" y="109" fill="#10b981" font-size="12" font-weight="bold">h₃(n)</text>
+      <line x1="259" y1="30" x2="315" y2="30" stroke="#94a3b8" stroke-width="1.8"/>
+      <line x1="315" y1="30" x2="315" y2="54" stroke="#94a3b8" stroke-width="1.8"/>
+      <line x1="259" y1="105" x2="315" y2="105" stroke="#94a3b8" stroke-width="1.8"/>
+      <line x1="315" y1="105" x2="315" y2="78" stroke="#94a3b8" stroke-width="1.8"/>
+      <circle cx="315" cy="66" r="12" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>
+      <text x="310" y="71" fill="#f59e0b" font-size="15" font-weight="bold">+</text>
+      <line x1="327" y1="66" x2="365" y2="66" stroke="#94a3b8" stroke-width="1.8"/>
+      <text x="372" y="70" fill="#e2e8f0" font-size="12">y(n)</text>
+    </svg>
+  `;
+}
+
+// Vẽ sơ đồ khối thực hiện hệ thống (FIR hoặc IIR có nhánh hồi tiếp y(n-1))
+function renderDirectFormSVG(b0, b1, b3, a1, hasFeedback) {
+  const feedbackSVG = hasFeedback ? `
+    <line x1="278" y1="36" x2="318" y2="36" stroke="#94a3b8" stroke-width="1.8"/>
+    <circle cx="330" cy="36" r="11" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>
+    <text x="325" y="41" fill="#f59e0b" font-size="14" font-weight="bold">+</text>
+    <line x1="341" y1="36" x2="435" y2="36" stroke="#94a3b8" stroke-width="1.8"/>
+    <text x="440" y="40" fill="#e2e8f0" font-size="12">y(n)</text>
+    <line x1="405" y1="36" x2="405" y2="62" stroke="#94a3b8" stroke-width="1.8"/>
+    <rect x="392" y="62" width="26" height="24" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+    <text x="400" y="78" fill="#38bdf8" font-size="12" font-weight="bold">D</text>
+    <line x1="405" y1="86" x2="405" y2="108" stroke="#94a3b8" stroke-width="1.8"/>
+    <line x1="405" y1="108" x2="375" y2="108" stroke="#94a3b8" stroke-width="1.8"/>
+    <polygon points="375,98 375,118 355,108" fill="#1e293b" stroke="#10b981" stroke-width="1.8"/>
+    <text x="360" y="92" fill="#10b981" font-size="11.5" font-weight="bold">${a1}</text>
+    <line x1="355" y1="108" x2="330" y2="108" stroke="#94a3b8" stroke-width="1.8"/>
+    <line x1="330" y1="108" x2="330" y2="47" stroke="#94a3b8" stroke-width="1.8"/>
+  ` : `
+    <line x1="278" y1="36" x2="340" y2="36" stroke="#94a3b8" stroke-width="1.8"/>
+    <text x="346" y="40" fill="#e2e8f0" font-size="12">y(n)</text>
+  `;
+
+  return `
+    <svg width="${hasFeedback ? 475 : 390}" height="215" viewBox="0 0 ${hasFeedback ? 475 : 390} 215">
+      <text x="8" y="40" fill="#e2e8f0" font-size="12">x(n)</text>
+      <line x1="36" y1="36" x2="145" y2="36" stroke="#94a3b8" stroke-width="1.8"/>
+      <!-- gain b0 -->
+      <polygon points="145,26 145,46 165,36" fill="#1e293b" stroke="#10b981" stroke-width="1.8"/>
+      <text x="148" y="20" fill="#10b981" font-size="11.5" font-weight="bold">${b0}</text>
+      <line x1="165" y1="36" x2="256" y2="36" stroke="#94a3b8" stroke-width="1.8"/>
+      <circle cx="267" cy="36" r="11" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>
+      <text x="262" y="41" fill="#f59e0b" font-size="14" font-weight="bold">+</text>
+
+      <!-- delay chain -->
+      <line x1="78" y1="36" x2="78" y2="58" stroke="#94a3b8" stroke-width="1.8"/>
+      <rect x="65" y="58" width="26" height="24" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+      <text x="73" y="74" fill="#38bdf8" font-size="12" font-weight="bold">D</text>
+      <line x1="78" y1="82" x2="78" y2="112" stroke="#94a3b8" stroke-width="1.8"/>
+
+      <!-- branch b1 at n-1 -->
+      <line x1="78" y1="96" x2="145" y2="96" stroke="#94a3b8" stroke-width="1.8"/>
+      <polygon points="145,86 145,106 165,96" fill="#1e293b" stroke="#10b981" stroke-width="1.8"/>
+      <text x="148" y="80" fill="#10b981" font-size="11.5" font-weight="bold">${b1}</text>
+      <line x1="165" y1="96" x2="256" y2="96" stroke="#94a3b8" stroke-width="1.8"/>
+      <circle cx="267" cy="96" r="11" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8"/>
+      <text x="262" y="101" fill="#f59e0b" font-size="14" font-weight="bold">+</text>
+      <line x1="267" y1="85" x2="267" y2="47" stroke="#94a3b8" stroke-width="1.8"/>
+
+      <!-- D2 and D3 -->
+      <rect x="65" y="112" width="26" height="24" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+      <text x="73" y="128" fill="#38bdf8" font-size="12" font-weight="bold">D</text>
+      <line x1="78" y1="136" x2="78" y2="154" stroke="#94a3b8" stroke-width="1.8"/>
+      <rect x="65" y="154" width="26" height="24" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+      <text x="73" y="170" fill="#38bdf8" font-size="12" font-weight="bold">D</text>
+      <line x1="78" y1="178" x2="78" y2="196" stroke="#94a3b8" stroke-width="1.8"/>
+
+      <!-- branch b3 at n-3 -->
+      <line x1="78" y1="196" x2="145" y2="196" stroke="#94a3b8" stroke-width="1.8"/>
+      <polygon points="145,186 145,206 165,196" fill="#1e293b" stroke="#10b981" stroke-width="1.8"/>
+      <text x="148" y="180" fill="#10b981" font-size="11.5" font-weight="bold">${b3}</text>
+      <line x1="165" y1="196" x2="267" y2="196" stroke="#94a3b8" stroke-width="1.8"/>
+      <line x1="267" y1="196" x2="267" y2="107" stroke="#94a3b8" stroke-width="1.8"/>
+
+      ${feedbackSVG}
+    </svg>
+  `;
+}
+
+// 2. 42 DẠNG BÀI TẬP THAM SỐ HÓA (GIỮA KỲ + CUỐI KỲ, TỰ TÍNH TOÁN 100%)
 // =========================================================================
 const QUESTION_TEMPLATES = [
   // -------------------- CHƯƠNG 1 (11 DẠNG) --------------------
@@ -1108,7 +1205,513 @@ const QUESTION_TEMPLATES = [
         };
       }
     }
+  },
+  // ==================== 12 DẠNG BÀI MỚI BỔ SUNG TỪ ĐỀ CUỐI KỲ 20231 & 20241 ====================
+  {
+    id: 31,
+    topic: "ch1",
+    name: "Xác định tính bị chặn của tín hiệu mũ",
+    generate() {
+      const d = randInt(2, 5);
+      const b = randInt(2, 5);
+      const mode = pick(["1b2u", "1u2b", "both_b", "both_u"]);
+      let x1, x2, ans, exp;
+      if (mode === "1b2u") {
+        x1 = `\\left(\\dfrac{1}{${d}}\\right)^n u(n)`;
+        x2 = `${b}^n u(n)`;
+        ans = "Tín hiệu $x_1(n)$ bị chặn, tín hiệu $x_2(n)$ không bị chặn";
+        exp = `• Với $x_1(n)$: vì $|1/${d}| < 1$ nên $|x_1(n)| \\le 1$ với mọi $n$ $\\Rightarrow$ <b>bị chặn</b>.<br>• Với $x_2(n)$: vì $|${b}| > 1$ nên $x_2(n) \\to \\infty$ khi $n \\to \\infty$ $\\Rightarrow$ <b>không bị chặn</b>.`;
+      } else if (mode === "1u2b") {
+        x1 = `${b}^n u(n)`;
+        x2 = `\\left(-\\dfrac{1}{${d}}\\right)^n u(n)`;
+        ans = "Tín hiệu $x_1(n)$ không bị chặn, tín hiệu $x_2(n)$ bị chặn";
+        exp = `• $x_1(n) = ${b}^n u(n) \\to \\infty$ khi $n \\to \\infty$ $\\Rightarrow$ <b>không bị chặn</b>.<br>• $|x_2(n)| = (1/${d})^n \\le 1$ với mọi $n \\ge 0$ $\\Rightarrow$ <b>bị chặn</b>.`;
+      } else if (mode === "both_b") {
+        x1 = `\\left(\\dfrac{1}{${d}}\\right)^n u(n)`;
+        x2 = `\\cos\\left(\\dfrac{\\pi}{${b}}n\\right)`;
+        ans = "Cả hai tín hiệu đều bị chặn";
+        exp = `Cả $|x_1(n)| \\le 1$ và $|x_2(n)| \\le 1$ với mọi $n$, nên <b>cả hai tín hiệu đều bị chặn</b>.`;
+      } else {
+        x1 = `${d}^n u(n)`;
+        x2 = `${b}n u(n)`;
+        ans = "Cả hai tín hiệu đều không bị chặn";
+        exp = `Cả $x_1(n)$ và $x_2(n)$ đều tăng ra vô cùng khi $n \\to \\infty$, nên <b>cả hai đều không bị chặn</b>.`;
+      }
+      const options = buildUniqueOptions(
+        ans,
+        [
+          "Cả hai tín hiệu đều bị chặn",
+          "Tín hiệu $x_1(n)$ bị chặn, tín hiệu $x_2(n)$ không bị chặn",
+          "Tín hiệu $x_1(n)$ không bị chặn, tín hiệu $x_2(n)$ bị chặn",
+          "Cả hai tín hiệu đều không bị chặn"
+        ],
+        () => "Không xác định"
+      );
+      return {
+        q: `Cho hai tín hiệu $x_1(n) = ${x1}$ và $x_2(n) = ${x2}$. Phát biểu nào sau đây là đúng và đủ về tính bị chặn của hai tín hiệu?`,
+        options,
+        answer: 0,
+        explain: exp
+      };
+    }
+  },
+  {
+    id: 32,
+    topic: "ch1",
+    name: "Đọc giá trị mẫu tín hiệu từ biểu diễn dãy số có gốc tọa độ",
+    generate() {
+      const vals = [randInt(1, 5), randInt(2, 6), Number((randInt(3, 9) / 2).toFixed(1)), randInt(1, 5), randInt(1, 4)];
+      const zeroIdx = pick([1, 2, 3]);
+      const fmtSeq = (origin) => vals.map((v, i) => `x(${i - origin}) = ${v}`).join(";\\; ");
+      const correct = `$${fmtSeq(zeroIdx)}$`;
+      const options = buildUniqueOptions(
+        correct,
+        [
+          `$${fmtSeq(0)}$`,
+          `$${fmtSeq(zeroIdx === 2 ? 1 : 2)}$`,
+          `$${fmtSeq(zeroIdx === 3 ? 2 : 3)}$`,
+          `$${fmtSeq(-1)}$`
+        ],
+        (k) => `$${fmtSeq(zeroIdx + k)}$`
+      );
+      const marked = vals.map((v, i) => (i === zeroIdx ? `\\underline{\\mathbf{${v}}}` : `${v}`)).join(",\\; ");
+      return {
+        q: `Cho tín hiệu $x(n)$ biểu diễn bằng dãy số (phần tử gạch chân đậm ứng với vị trí gốc tọa độ $n = 0$): $$x(n) = \\{${marked}\\}$$ Biểu diễn trên cho biết các giá trị mẫu nào sau đây?`,
+        options,
+        answer: 0,
+        explain: `Phần tử gạch chân đậm là $x(0) = ${vals[zeroIdx]}$ (ở chỉ số thứ ${zeroIdx + 1}). Đếm ngược về bên trái là $n = -1, -2, \\dots$ và tiến sang phải là $n = 1, 2, \\dots$, ta được:<br>$${fmtSeq(zeroIdx)}$$`
+      };
+    }
+  },
+  {
+    id: 33,
+    topic: "ch1",
+    name: "Rút gọn hiệu hai xung nhảy bậc u(n-a) - u(n-b) thành rect_N",
+    generate() {
+      const a = randInt(1, 4);
+      const N = randInt(2, 5);
+      const b = a + N;
+      const correct = `$\\text{rect}_{${N}}(n - ${a})$`;
+      const options = buildUniqueOptions(
+        correct,
+        [
+          `$\\text{rect}_{${N - 1}}(n - ${a})$`,
+          `$\\text{rect}_{${N}}(n - ${b})$`,
+          `$\\text{rect}_{${N + 1}}(n - ${a})$`,
+          `$\\text{rect}_{${N - 1}}(n - ${b})$`
+        ],
+        (k) => `$\\text{rect}_{${N + k}}(n - ${a + 1})$`
+      );
+      return {
+        q: `Tín hiệu $x(n) = u(n - ${a}) - u(n - ${b})$ tương đương với tín hiệu xung chữ nhật nào sau đây?`,
+        options,
+        answer: 0,
+        explain: `$u(n - ${a})$ bằng $1$ với $n \\ge ${a}$, còn $u(n - ${b})$ triệt tiêu tín hiệu từ $n \\ge ${b}$. Như vậy $x(n) = 1$ trên đoạn $${a} \\le n \\le ${b - 1}$ gồm đúng $${b} - ${a} = ${N}$ mẫu, bắt đầu từ $n = ${a}$, tức là $\\text{rect}_{${N}}(n - ${a})$.`
+      };
+    }
+  },
+  {
+    id: 34,
+    topic: "ch1",
+    name: "Ghép nối hỗn hợp 3 hệ thống TTBB (Nối tiếp + Song song)",
+    generate() {
+      // h1 = a1*d(n) + b1*d(n-1), h2 = a2*d(n) + b2*d(n-1), h3 = a3*d(n) + b3*d(n-1)
+      // Use halves or integers for clean numbers like exam 20231
+      const h1 = [pick([0.5, 1, 2]), pick([1, 2])];
+      const h2 = [pick([1, 2]), pick([0.5, 1.5, 2])];
+      const h3 = [pick([0.5, 1]), pick([0.5, 1])];
+      const h23 = [h2[0] + h3[0], h2[1] + h3[1]];
+      const hEq = convolve(h1, h23);
+      const fmtDec = (arr, start = 0) => {
+        const terms = [];
+        arr.forEach((c, idx) => {
+          if (Math.abs(c) < 1e-9) return;
+          const n = start + idx;
+          const val = Number(c.toFixed(2));
+          const absV = Math.abs(val);
+          const sign = terms.length === 0 ? (val < 0 ? "-" : "") : (val < 0 ? " - " : " + ");
+          const coeff = absV === 1 ? "" : `${absV}`;
+          const delta = n === 0 ? "\\delta(n)" : `\\delta(n-${n})`;
+          terms.push(`${sign}${coeff}${delta}`);
+        });
+        return terms.join("");
+      };
+      const correct = `$h(n) = ${fmtDec(hEq)}$`;
+      const options = buildUniqueOptions(
+        correct,
+        [
+          `$h(n) = ${fmtDec(hEq, 1)}$`,
+          `$h(n) = ${fmtDec([hEq[0] + 0.5, hEq[1], hEq[2]])}$`,
+          `$h(n) = ${fmtDec([hEq[0], hEq[1] + 0.5, hEq[2] + 0.5])}$`,
+          `$h(n) = ${fmtDec([h1[0] + h23[0], h1[1] + h23[1]])}$`
+        ],
+        (k) => `$h(n) = ${fmtDec([hEq[0] + k, hEq[1], hEq[2]])}$`
+      );
+      return {
+        q: `Cho ba hệ thống TTBB có đáp ứng xung $h_1(n) = ${fmtDec(h1)}$, $h_2(n) = ${fmtDec(h2)}$ và $h_3(n) = ${fmtDec(h3)}$ được mắc như sơ đồ khối dưới đây. Xác định đáp ứng xung tương đương $h(n)$:`,
+        visualHTML: renderCascadeParallelSVG(),
+        options,
+        answer: 0,
+        explain: `• Hai nhánh song song: $h_{23}(n) = h_2(n) + h_3(n) = ${fmtDec(h23)}$.<br>• Mắc nối tiếp với $h_1(n)$: $h(n) = h_1(n) * h_{23}(n)$:<br>&nbsp;&nbsp;$h(0) = ${h1[0]}\\cdot${h23[0]} = ${Number(hEq[0].toFixed(2))}$<br>&nbsp;&nbsp;$h(1) = ${h1[0]}\\cdot${h23[1]} + ${h1[1]}\\cdot${h23[0]} = ${Number(hEq[1].toFixed(2))}$<br>&nbsp;&nbsp;$h(2) = ${h1[1]}\\cdot${h23[1]} = ${Number(hEq[2].toFixed(2))}$<br>Vậy $h(n) = ${fmtDec(hEq)}$.`
+      };
+    }
+  },
+  {
+    id: 35,
+    topic: "ch1",
+    name: "Tính giá trị y(n₀) khi biết h(n) và x(n) = n²",
+    generate() {
+      const a = randInt(1, 3);
+      const b = randInt(1, 3);
+      const isMinus = Math.random() > 0.4;
+      const n0 = randInt(2, 5);
+      const xN0 = n0 * n0;
+      const xPrev = (n0 - 1) * (n0 - 1);
+      const val = isMinus ? a * xN0 - b * xPrev : a * xN0 + b * xPrev;
+      const hStr = formatImpulse([a, isMinus ? -b : b]);
+      const correct = `$y(${n0}) = ${val}$`;
+      const options = buildUniqueOptions(
+        correct,
+        [
+          `$y(${n0}) = ${isMinus ? a * xN0 + b * xPrev : a * xN0 - b * xPrev}$`,
+          `$y(${n0}) = ${val + 2}$`,
+          `$y(${n0}) = ${Math.max(0, val - 2)}$`,
+          `$y(${n0}) = ${a * n0 - b * (n0 - 1)}$`
+        ],
+        (k) => `$y(${n0}) = ${val + k + 3}$`
+      );
+      return {
+        q: `Biết đáp ứng xung của hệ thống TTBB là $h(n) = ${hStr}$. Hãy xác định giá trị $y(${n0})$ nếu tín hiệu đầu vào là $x(n) = n^2$:`,
+        options,
+        answer: 0,
+        explain: `Từ $h(n) = ${hStr}$, quan hệ vào-ra của hệ thống là $y(n) = ${a === 1 ? "" : a}x(n) ${isMinus ? "-" : "+"} ${b === 1 ? "" : b}x(n-1)$.<br>Thay $n = ${n0}$ với $x(${n0}) = ${n0}^2 = ${xN0}$ và $x(${n0 - 1}) = ${n0 - 1}^2 = ${xPrev}$:<br>$$y(${n0}) = ${a}\\cdot${xN0} ${isMinus ? "-" : "+"} ${b}\\cdot${xPrev} = ${val}$$`
+      };
+    }
+  },
+  {
+    id: 36,
+    topic: "ch2",
+    name: "Định nghĩa công thức chuẩn DTFT, IDTFT, DFT & Phổ",
+    generate() {
+      const items = [
+        {
+          q: "Chọn đáp án đúng cho định nghĩa phép biến đổi Fourier ngược (IDTFT) của tín hiệu rời rạc $x(n)$:",
+          ans: "$x(n) = \\dfrac{1}{2\\pi}\\int_{-\\pi}^{\\pi} X(e^{j\\omega})e^{j\\omega n}d\\omega$",
+          wrongs: [
+            "$x(n) = \\dfrac{1}{2\\pi}\\int_{-\\pi}^{\\pi} X(e^{j\\omega})e^{-j\\omega n}d\\omega$",
+            "$x(n) = \\dfrac{1}{2\\pi j}\\int_{-\\pi}^{\\pi} X(e^{j\\omega})e^{j\\omega n}d\\omega$",
+            "$x(n) = \\int_{-\\pi}^{\\pi} X(e^{j\\omega})e^{j\\omega n}d\\omega$"
+          ],
+          exp: "Phương trình tổng hợp (IDTFT) có hệ số $\\frac{1}{2\\pi}$ và số mũ dương $e^{+j\\omega n}$ lấy tích phân trên một chu kỳ $[-\\pi, \\pi]$."
+        },
+        {
+          q: "Phép biến đổi Fourier rời rạc (DFT) của dãy $x(n)$ có chiều dài $N$ mẫu ($n = 0, \\dots, N-1$) được định nghĩa theo công thức nào?",
+          ans: "$X(k) = \\sum_{n=0}^{N-1} x(n)e^{-j\\frac{2\\pi}{N}nk}$",
+          wrongs: [
+            "$X(k) = \\sum_{n=0}^{N-1} x(n)e^{j\\frac{2\\pi}{N}nk}$",
+            "$X(k) = \\sum_{n=0}^{N-1} x(n)e^{-j\\frac{\\pi}{N}nk}$",
+            "$X(k) = \\dfrac{1}{N}\\sum_{n=0}^{N-1} x(n)e^{j\\frac{2\\pi}{N}nk}$"
+          ],
+          exp: "Công thức phân tích DFT có số mũ âm $-j\\frac{2\\pi}{N}nk$ (không có hệ số $\\frac{1}{N}$ ở phía trước)."
+        },
+        {
+          q: "Ký hiệu $|X(e^{j\\omega})|$ và $|H(e^{j\\omega})|$ lần lượt biểu diễn hai đại lượng nào sau đây?",
+          ans: "Phổ biên độ của tín hiệu $x(n)$ và Đáp ứng biên độ của hệ thống",
+          wrongs: [
+            "Đáp ứng biên độ của hệ thống và Phổ biên độ của tín hiệu $x(n)$",
+            "Phổ pha của tín hiệu $x(n)$ và Đáp ứng pha của hệ thống",
+            "Phổ năng lượng của tín hiệu và Hàm truyền đạt trên miền Z"
+          ],
+          exp: "$X(e^{j\\omega})$ là phổ của tín hiệu $x(n)$ nên $|X(e^{j\\omega})|$ là <b>phổ biên độ</b>; $H(e^{j\\omega})$ là đáp ứng tần số của hệ thống nên $|H(e^{j\\omega})|$ là <b>đáp ứng biên độ</b>."
+        },
+        {
+          q: "Phát biểu nào sau đây đúng nhất khi nói về thuật ngữ <b>Spectrum (Phổ)</b> của tín hiệu?",
+          ans: "Sự phân bố các thành phần tần số của tín hiệu",
+          wrongs: [
+            "Sự phân bố biên độ theo thời gian của tín hiệu",
+            "Góc pha của tín hiệu theo thời gian",
+            "Tốc độ lấy mẫu của bộ chuyển đổi ADC"
+          ],
+          exp: "Thuật ngữ <b>Spectrum (Phổ)</b> biểu diễn sự phân bố năng lượng/biên độ và pha của tín hiệu trên miền tần số."
+        }
+      ];
+      const item = pick(items);
+      return {
+        q: item.q,
+        options: buildUniqueOptions(item.ans, item.wrongs, () => "Không có đáp án đúng"),
+        answer: 0,
+        explain: item.exp
+      };
+    }
+  },
+  {
+    id: 37,
+    topic: "ch2",
+    name: "Biến đổi Fourier (DTFT) của xung đơn vị trễ δ(n - k)",
+    generate() {
+      const k = randInt(1, 6);
+      const kStr = k === 1 ? "" : `${k}`;
+      const correct = `$X(e^{j\\omega}) = e^{-j${kStr}\\omega}$`;
+      const options = buildUniqueOptions(
+        correct,
+        [
+          `$X(e^{j\\omega}) = e^{j${kStr}\\omega}$`,
+          `$X(e^{j\\omega}) = -e^{-j${kStr}\\omega}$`,
+          `$X(e^{j\\omega}) = -e^{j${kStr}\\omega}$`
+        ],
+        (m) => `$X(e^{j\\omega}) = ${m}e^{-j${kStr}\\omega}$`
+      );
+      return {
+        q: `Biến đổi Fourier (DTFT) của tín hiệu xung đơn vị trễ $x(n) = \\delta(n - ${k})$ sẽ là:`,
+        options,
+        answer: 0,
+        explain: `Áp dụng định nghĩa DTFT:<br>$$X(e^{j\\omega}) = \\sum_{n=-\\infty}^{\\infty} \\delta(n - ${k})e^{-j\\omega n} = e^{-j${kStr}\\omega}$$`
+      };
+    }
+  },
+  {
+    id: 38,
+    topic: "ch3",
+    name: "Đọc sơ đồ khối thực hiện hệ thống (FIR / IIR) tìm PTSP",
+    generate() {
+      const b0 = randInt(2, 5);
+      const b1 = randInt(1, 4);
+      const b3 = randInt(2, 6);
+      const a1 = randInt(2, 5);
+      const hasFeedback = Math.random() > 0.4;
+      if (hasFeedback) {
+        // y(n) = b0*x(n) + b1*x(n-1) + b3*x(n-3) + a1*y(n-1) => y(n) - a1*y(n-1) = b0*x(n) + b1*x(n-1) + b3*x(n-3)
+        const correct = `$y(n) - ${a1}y(n-1) = ${b0}x(n) + ${b1}x(n-1) + ${b3}x(n-3)$`;
+        const options = buildUniqueOptions(
+          correct,
+          [
+            `$y(n) + ${a1}y(n-1) = ${b0}x(n) + ${b1}x(n-1) + ${b3}x(n-3)$`,
+            `$y(n) - ${a1}y(n-1) = ${b0}x(n) + ${b1}x(n-1) + ${b3}x(n-2)$`,
+            `$y(n) + ${a1}y(n-1) = ${b0}x(n) + ${b1}x(n-1) + ${b3}x(n-2)$`
+          ],
+          (k) => `$y(n) - ${a1 + k}y(n-1) = ${b0}x(n) + ${b1}x(n-1) + ${b3}x(n-3)$`
+        );
+        return {
+          q: `Cho hệ thống TTBB được mô tả bởi sơ đồ khối dưới đây (khối $D$ là phần tử trễ $1$ mẫu). Hãy cho biết phương trình sai phân mô tả quan hệ vào-ra của hệ thống?`,
+          visualHTML: renderDirectFormSVG(b0, b1, b3, a1, true),
+          options,
+          answer: 0,
+          explain: `• Nhánh đầu vào đi qua $0$ khối $D$ nhân ${b0}, qua $1$ khối $D$ nhân ${b1}, và qua <b>$3$ khối $D$</b> nhân ${b3}: tổng nhánh vào là $${b0}x(n) + ${b1}x(n-1) + ${b3}x(n-3)$.<br>• Nhánh hồi tiếp từ $y(n)$ qua $1$ khối $D$ nhân $+${a1}$ cộng vào đầu ra: $y(n) = ${a1}y(n-1) + ${b0}x(n) + ${b1}x(n-1) + ${b3}x(n-3)$.<br>• Chuyển vế ta được: $y(n) - ${a1}y(n-1) = ${b0}x(n) + ${b1}x(n-1) + ${b3}x(n-3)$.`
+        };
+      } else {
+        const correct = `$y(n) = ${b0}x(n) + ${b1}x(n-1) + ${b3}x(n-3)$`;
+        const options = buildUniqueOptions(
+          correct,
+          [
+            `$y(n) = ${b0}x(n) + ${b1}x(n-1) + ${b3}x(n-2)$`,
+            `$y(n) = ${b0}x(n-1) + ${b1}x(n-2) + ${b3}x(n-3)$`,
+            `$y(n) = ${b0}x(n-1) + ${b1}x(n-2) + ${b3}x(n-4)$`
+          ],
+          (k) => `$y(n) = ${b0 + k}x(n) + ${b1}x(n-1) + ${b3}x(n-3)$`
+        );
+        return {
+          q: `Cho hệ thống TTBB không truy hồi được mô tả bởi sơ đồ khối dưới đây (khối $D$ là phần tử trễ $1$ mẫu). Phương trình sai phân mô tả hệ thống là:`,
+          visualHTML: renderDirectFormSVG(b0, b1, b3, a1, false),
+          options,
+          answer: 0,
+          explain: `Đếm số khối trễ $D$ trên từng nhánh từ $x(n)$ đến bộ cộng:<br>• Nhánh trên cùng: $0$ khối $D \\to ${b0}x(n)$<br>• Nhánh giữa: $1$ khối $D \\to ${b1}x(n-1)$<br>• Nhánh dưới cùng: $3$ khối $D \\to ${b3}x(n-3)$<br>Vậy $y(n) = ${b0}x(n) + ${b1}x(n-1) + ${b3}x(n-3)$.`
+        };
+      }
+    }
+  },
+  {
+    id: 39,
+    topic: "ch3",
+    name: "Biến đổi Z của xung chữ nhật u(n) - u(n-N) & Tỷ lệ ROC",
+    generate() {
+      const mode = pick(["rect_z", "roc_scale", "delta_z"]);
+      if (mode === "rect_z") {
+        const N = randInt(3, 9);
+        const correct = `$X(z) = \\dfrac{1 - z^{-${N}}}{1 - z^{-1}}$`;
+        const options = buildUniqueOptions(
+          correct,
+          [
+            `$X(z) = \\dfrac{1 + z^{-${N}}}{1 + z^{-1}}$`,
+            `$X(z) = \\dfrac{1 - z^{${N}}}{1 - z^{-1}}$`,
+            `$X(z) = \\dfrac{1 + z^{${N}}}{1 + z^{-1}}$`
+          ],
+          (k) => `$X(z) = \\dfrac{1 - z^{-${N + k}}}{1 - z^{-1}}$`
+        );
+        return {
+          q: `Xác định biến đổi Z của tín hiệu xung chữ nhật $x(n) = u(n) - u(n - ${N})$:`,
+          options,
+          answer: 0,
+          explain: `Tín hiệu $x(n) = 1$ với $n = 0, 1, \\dots, ${N - 1}$. Áp dụng công thức tổng cấp số nhân hữu hạn:<br>$$X(z) = \\sum_{n=0}^{${N - 1}} z^{-n} = \\frac{1 - z^{-${N}}}{1 - z^{-1}}$$`
+        };
+      } else if (mode === "roc_scale") {
+        const a = randInt(2, 5);
+        const r1 = randInt(1, 2);
+        const r2 = r1 + randInt(2, 4);
+        const correct = `$${a * r1} < |z| < ${a * r2}$`;
+        const options = buildUniqueOptions(
+          correct,
+          [
+            `$|z| > ${a * r2}$`,
+            `$|z| < ${a * r1}$`,
+            `$${frac(r1, a)} < |z| < ${frac(r2, a)}$`
+          ],
+          (k) => `$${r1} < |z| < ${r2 + k}$`
+        );
+        return {
+          q: `Nếu miền hội tụ (ROC) của $X(z)$ là $${r1} < |z| < ${r2}$ thì miền hội tụ của $X(${a}^{-1}z)$ (ứng với tín hiệu $${a}^n x(n)$) là:`,
+          options,
+          answer: 0,
+          explain: `Theo tính chất tỷ lệ miền Z ($a^n x(n) \\leftrightarrow X(a^{-1}z)$), thay $z$ bởi $z/${a}$ vào điều kiện hội tụ:<br>$$${r1} < \\left|\\frac{z}{${a}}\\right| < ${r2} \\Leftrightarrow ${a * r1} < |z| < ${a * r2}$$`
+        };
+      } else {
+        const k = randInt(1, 7);
+        const correct = `$X(z) = z^{-${k}}$`;
+        const options = buildUniqueOptions(
+          correct,
+          [`$X(z) = z^{${k}}$`, `$X(z) = z^{1-${k}}$`, `$X(z) = 1$`],
+          (m) => `$X(z) = z^{-${k + m}}$`
+        );
+        return {
+          q: `Xác định biến đổi Z hai phía của tín hiệu xung đơn vị trễ $x(n) = \\delta(n - ${k})$:`,
+          options,
+          answer: 0,
+          explain: `Từ định nghĩa $X(z) = \\sum_{n=-\\infty}^{\\infty} \\delta(n - ${k})z^{-n} = z^{-${k}}$ (hội tụ với mọi $z \\ne 0$).`
+        };
+      }
+    }
+  },
+  {
+    id: 40,
+    topic: "ch3",
+    name: "Điều kiện ổn định hệ truy hồi bậc 1 & Phân biệt FIR/IIR",
+    generate() {
+      const mode = pick(["cond_a", "iir_rec", "fir_nonrec"]);
+      if (mode === "cond_a") {
+        const k = randInt(2, 5);
+        const correct = `$-\\dfrac{1}{${k}} < a < \\dfrac{1}{${k}}$`;
+        const options = buildUniqueOptions(
+          correct,
+          [
+            `$a < -\\dfrac{1}{${k}}$ hoặc $a > \\dfrac{1}{${k}}$`,
+            `$a > \\dfrac{1}{${k}}$`,
+            `$-1 < a < 1$`
+          ],
+          (m) => `$|a| < ${m}$`
+        );
+        return {
+          q: `Cho hệ thống TTBB nhân quả có phương trình vào-ra: $y(n) - ${k}a \\cdot y(n-1) = x(n)$. Hãy xác định điều kiện của tham số thực $a$ để hệ thống ổn định BIBO?`,
+          options,
+          answer: 0,
+          explain: `Hàm truyền đạt $H(z) = \\dfrac{z}{z - ${k}a}$ có điểm cực duy nhất $z_p = ${k}a$. Để hệ nhân quả ổn định thì $|z_p| < 1 \\Leftrightarrow |${k}a| < 1 \\Leftrightarrow -\\dfrac{1}{${k}} < a < \\dfrac{1}{${k}}$.`
+        };
+      } else if (mode === "iir_rec") {
+        return {
+          q: `Hệ thống được mô tả bởi phương trình sai phân tổng quát $\\sum_{k=0}^{N} a_k y(n-k) = \\sum_{r=0}^{M} b_r x(n-r)$ là hệ thống <b>truy hồi (hồi quy)</b> khi nào?`,
+          options: buildUniqueOptions(
+            "$N > 0,\\; M \\ge 0$ (hoặc $N > 0,\\; M > 0$)",
+            ["$N = 0,\\; M > 0$", "$N \\le 0,\\; M > 0$", "$N = 0,\\; M = 0$"],
+            () => "Mọi $N, M$"
+          ),
+          answer: 0,
+          explain: `Khi $N > 0$, đầu ra $y(n)$ phụ thuộc vào các giá trị quá khứ của chính nó $y(n-1), \\dots, y(n-N)$, nên đây là hệ thống <b>truy hồi (IIR)</b>.`
+        };
+      } else {
+        const alpha = randInt(2, 6);
+        return {
+          q: `Bộ lọc có đáp ứng xung $h(n) = ${alpha} n u(n)$ thuộc loại bộ lọc nào sau đây?`,
+          options: buildUniqueOptions(
+            "Bộ lọc IIR (chiều dài đáp ứng xung vô hạn)",
+            ["Bộ lọc FIR khi hệ số dương", "Bộ lọc FIR pha tuyến tính loại I", "Hệ thống không nhân quả"],
+            () => "Bộ lọc FIR loại II"
+          ),
+          answer: 0,
+          explain: `Vì $h(n) = ${alpha}n u(n) \\ne 0$ với vô hạn giá trị $n \\ge 1$, đáp ứng xung có chiều dài vô hạn nên đây là <b>bộ lọc IIR</b>.`
+        };
+      }
+    }
+  },
+  {
+    id: 41,
+    topic: "ch4",
+    name: "Chuyển đổi lọc tương tự sang số (Phương pháp bất biến xung)",
+    generate() {
+      const a = randInt(1, 5);
+      const aStr = a === 1 ? "" : `${a}`;
+      const correct = `$H(z) = \\dfrac{1}{1 - e^{-${aStr}T}z^{-1}}$`;
+      const options = buildUniqueOptions(
+        correct,
+        [
+          `$H(z) = \\dfrac{1}{1 + e^{-${aStr}T}z^{-1}}$`,
+          `$H(z) = \\dfrac{1}{1 - e^{${aStr}T}z^{-1}}$`,
+          `$H(z) = \\dfrac{1}{1 + e^{${aStr}T}z^{-1}}$`
+        ],
+        (k) => `$H(z) = \\dfrac{${k + 1}}{1 - e^{-${aStr}T}z^{-1}}$`
+      );
+      return {
+        q: `Cho bộ lọc tương tự có hàm truyền đạt $H_a(s) = \\dfrac{1}{s + ${a}}$. Hãy xác định hàm truyền đạt $H(z)$ của bộ lọc số tương đương bằng <b>phương pháp bất biến xung</b> với chu kỳ lấy mẫu $T$:`,
+        options,
+        answer: 0,
+        explain: `Theo phương pháp bất biến xung, điểm cực $s = p_k$ trong miền Laplace được ánh xạ sang miền Z theo quy tắc $\\dfrac{1}{s - p_k} \\longrightarrow \\dfrac{1}{1 - e^{p_k T}z^{-1}}$.<br>Với $p_1 = -${a}$, ta thu được:<br>$$H(z) = \\frac{1}{1 - e^{-${aStr}T}z^{-1}}$$`
+      };
+    }
+  },
+  {
+    id: 42,
+    topic: "ch4",
+    name: "Chất lượng cửa sổ thiết kế bộ lọc FIR (Hanning, Hamming, Búp chính/phụ)",
+    generate() {
+      const items = [
+        {
+          q: "Trong thiết kế bộ lọc số FIR bằng phương pháp cửa sổ, <b>chất lượng cửa sổ sẽ tốt</b> khi phổ của cửa sổ thỏa mãn điều kiện nào sau đây?",
+          ans: "Bề rộng búp chính hẹp và tỷ số giữa biên độ búp phụ thứ nhất trên búp chính nhỏ",
+          wrongs: [
+            "Bề rộng búp chính lớn và tỷ số giữa biên độ búp phụ thứ nhất trên búp chính nhỏ",
+            "Bề rộng búp chính hẹp và tỷ số giữa biên độ búp phụ thứ nhất trên búp chính lớn",
+            "Bề rộng búp chính lớn và tỷ số giữa biên độ búp phụ thứ nhất trên búp chính lớn"
+          ],
+          exp: "Búp chính càng hẹp thì dải quá độ càng sắc nét; tỷ số búp phụ thứ nhất trên búp chính càng nhỏ thì độ gợn sóng ở dải thông và dải chắn càng thấp."
+        },
+        {
+          q: "Trong đáp ứng biên độ của bộ lọc số thiết kế bằng phương pháp cửa sổ, khi <b>bề rộng búp trung tâm (búp chính) nhỏ</b> thì:",
+          ans: "Dải quá độ giữa dải thông và dải chắn nhỏ (tần số $\\omega_p$ và $\\omega_s$ gần nhau)",
+          wrongs: [
+            "Dải quá độ giữa dải thông và dải chắn lớn (tần số $\\omega_p$ và $\\omega_s$ xa nhau)",
+            "Độ gợn sóng dải thông và dải chắn chắc chắn bằng $0$",
+            "Bộ lọc không còn tính chất pha tuyến tính"
+          ],
+          exp: "Bề rộng búp chính của phổ cửa sổ quyết định trực tiếp độ rộng dải quá độ $\\Delta\\omega = \\omega_s - \\omega_p$. Búp chính càng hẹp thì dải quá độ càng nhỏ."
+        },
+        {
+          q: "Trong đáp ứng biên độ của bộ lọc số, khi <b>tỷ số biên độ giữa búp phụ thứ nhất và búp trung tâm nhỏ</b> thì:",
+          ans: "Độ gợn sóng ở dải thông và dải chắn nhỏ",
+          wrongs: [
+            "Độ gợn sóng ở dải thông và dải chắn lớn",
+            "Dải quá độ giữa $\\omega_p$ và $\\omega_s$ rộng ra",
+            "Chiều dài đáp ứng xung trở nên vô hạn"
+          ],
+          exp: "Tỷ số búp phụ thứ nhất trên búp trung tâm càng nhỏ thì mức suy hao dải chắn càng lớn và độ gợn sóng ($\\delta_1, \\delta_2$) càng nhỏ."
+        },
+        {
+          q: "Cửa sổ <b>Hanning</b> có chất lượng lọc gợn sóng kém hơn cửa sổ <b>Hamming</b> vì lý do nào sau đây?",
+          ans: "Tỷ số giữa biên độ búp phụ thứ nhất trên búp chính của cửa sổ Hanning lớn hơn cửa sổ Hamming",
+          wrongs: [
+            "Tỷ số giữa biên độ búp phụ thứ nhất trên búp chính của cửa sổ Hanning nhỏ hơn cửa sổ Hamming",
+            "Bề rộng đáy búp chính của cửa sổ Hanning nhỏ hơn cửa sổ Hamming",
+            "Cửa sổ Hanning không đối xứng nên không có pha tuyến tính"
+          ],
+          exp: "Cả Hanning và Hamming đều có bề rộng búp chính $8\\pi/N$, nhưng mức búp phụ cực đại của Hanning là $-31\\text{ dB}$ (lớn hơn, tức gợn sóng nhiều hơn) so với $-41\\text{ dB}$ của Hamming."
+        }
+      ];
+      const item = pick(items);
+      return {
+        q: item.q,
+        options: buildUniqueOptions(item.ans, item.wrongs, () => "Không có đáp án đúng"),
+        answer: 0,
+        explain: item.exp
+      };
+    }
   }
+
 ];
 
 // =========================================================================
